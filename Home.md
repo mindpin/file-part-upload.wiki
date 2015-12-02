@@ -1,1 +1,1 @@
-Welcome to the file-part-upload wiki!
+[[用 qiniu 作为后台存储的使用说明]]
