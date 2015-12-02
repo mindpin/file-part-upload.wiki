@@ -1,1 +1,154 @@
-todo
+# 用 qiniu 作为后台存储的使用说明
+
+## 引入 gem
+在 `Gemfile` 引入:
+```ruby
+gem 'file-part-upload',
+  :github => "mindpin/file-part-upload",
+  :tag    => "2.0.0-beta4"
+```
+
+## 基础配置
+在 `config/initializers/file_part_upload.rb` 引入:
+```ruby
+FilePartUpload.config do
+  mode :qiniu
+
+  # 配置 qiniu 使用的 bucket 名称
+  qiniu_bucket         "xxx"
+
+  # 配置 qiniu 使用的 bucket 的 domain
+  qiniu_domain         "http://xxx.xx.xx"
+
+  # 配置要使用 bucket 的 子路径
+  # 比如 base_path 如果是 "f",那么文件会上传到 bucket 下的 f 子路径下
+  qiniu_base_path      "f"
+
+  # 配置 qiniu 账号的 app access key
+  qiniu_app_access_key "xxx"
+
+  # 配置 qiniu 账号的 app secret key
+  qiniu_app_secret_key "xxx"
+
+  # 配置 qiniu callback host
+  # 文件数据会通过浏览器分片直接上传到七牛云，当所有数据上传完毕后，七牛云会向 App-Server 发送 POST 请求
+  # 所以这里需要配置 App-Server Host,并且可以被公网访问
+  qiniu_callback_host  "http://yy.yy.yy"
+
+end
+```
+
+## 实现文件上传
+
+在 `config/routes.rb` 引入:
+```ruby
+Rails.application.routes.draw do
+
+  # 在配置中增加如下这一行
+  # 请不要用 rails 自带的 mount
+  # 而是用 FilePartUpload::Routing.mount 方法
+  FilePartUpload::Routing.mount "/file_part_upload", :as => 'file_part_upload'
+end
+```
+
+在 `app/assets/javascripts/application.js` 引入:
+```ruby
+//= require file_part_upload/application
+//= require custom_uploader
+```
+
+编写 `app/assets/javascripts/custom_uploader.coffee` 文件，内容如下:
+```ruby
+jQuery(document).on 'ready page:load', ->
+  # 请根据实际需求重写这个类
+  class QiniuFileProgress
+    constructor: (uploading_file, @uploader)->
+      @file = uploading_file
+      console.log @file
+      window.afile = @file
+
+    # 上传进度进度更新时调用此方法
+    update: ->
+      console.log "qiniu update"
+      console.log "#{@file.percent}%"
+
+    # 上传成功时调用此方法
+    success: (info)->
+      console.log "qiniu success"
+      console.log info
+
+    # 上传出错时调用此方法
+    error: ->
+      console.log "qiniu error"
+
+    @alldone: ->
+      console.log "qiniu alldone"
+
+
+  if jQuery('.btn-upload').length
+    $browse_button = jQuery('.btn-upload')
+    $dragdrop_area = jQuery(document.body)
+
+    new FilePartUploader
+      browse_button: $browse_button
+      dragdrop_area: $dragdrop_area
+      file_progress: QiniuFileProgress
+```
+
+haml 文件增加如下内容:
+```ruby
+%a.btn-upload{href: 'javascript:;', data: FilePartUpload.get_dom_data} 上传文件
+```
+
+
+## 模型上的查询方法
+```ruby
+file_entity = FilePartUpload::FileEntity.last
+
+# 文件 路径
+file_entity.path
+
+# 文件 url
+file_entity.url(version = nil)
+
+# 文件 大小
+file_entity.file_size
+
+# 文件 原始名
+file_entity.original
+
+# 文件 mime
+file_entity.mime
+
+# 文件 kind
+file_entity.kind
+
+# 文件 meta
+file_entity.meta
+```
+
+## 多种图片尺寸
+在 `config/initializers/file_part_upload.rb` 引入:
+```ruby
+FilePartUpload.config do
+  image_version :large do
+    process :resize_to_fill => [180, 180]
+  end
+  image_version :normal do
+    process :resize_to_fill => [64, 63]
+  end
+  image_version :small do
+    process :resize_to_fill => [30, 32]
+  end
+
+  image_version :xxx do
+    process :resize_to_fit => [30, 31]
+  end
+end
+```
+
+通过以下方式获取不同尺寸图片的 url  
+```ruby
+file_entity = FilePartUpload::FileEntity.last
+file_entity.url(:large)
+```
