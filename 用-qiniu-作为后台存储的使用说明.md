@@ -5,7 +5,7 @@
 ```ruby
 gem 'file-part-upload',
   :github => "mindpin/file-part-upload",
-  :tag    => "2.0.0-beta4"
+  :tag    => "2.1.0"
 ```
 
 ## 基础配置
@@ -53,7 +53,7 @@ end
 
 在 `app/assets/javascripts/application.js` 引入:
 ```ruby
-//= require file_part_upload/application
+//= require file_part_upload/uploader
 //= require custom_uploader
 ```
 
@@ -151,4 +151,27 @@ end
 ```ruby
 file_entity = FilePartUpload::FileEntity.last
 file_entity.url(:large)
+```
+
+## 音视频转码
+在 `config/initializers/file_part_upload.rb` 引入:
+```ruby
+FilePartUpload.config do
+  qiniu_audio_and_video_transcode :enable
+end
+```
+
+通过以下方式获取相关信息 
+```ruby
+file_entity = FilePartUpload::FileEntity.last
+# 转码后的文件 url
+file_entity.transcode_url(transcoding_record_name = "default")
+# 是否转码成功
+file_entity.transcode_success?
+
+#{
+#  "default" => "success",
+#  "transcoding_record_name1" => "success"
+#}
+file_entity.transcode_info
 ```
