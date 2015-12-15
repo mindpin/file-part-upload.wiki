@@ -175,3 +175,6 @@ file_entity.transcode_success?
 #}
 file_entity.transcode_info
 ```
+
+## 查看文件详情页面
+访问 `http://<host>/<file_part_upload_engine_prefix>/file_entities/:id` 
