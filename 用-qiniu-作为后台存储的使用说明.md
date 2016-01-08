@@ -5,7 +5,7 @@
 ```ruby
 gem 'file-part-upload',
   :github => "mindpin/file-part-upload",
-  :tag    => "2.1.0"
+  :tag    => "2.2.0"
 ```
 
 ## 基础配置
@@ -174,6 +174,16 @@ file_entity.transcode_success?
 #  "transcoding_record_name1" => "success"
 #}
 file_entity.transcode_info
+
+
+if file_entity.is_office?
+  file_entity.transcode_url("pdf")
+  file_entity.transcode_urls("jpg")
+end
+
+if file_entity.is_pdf?
+  file_entity.transcode_urls("jpg")
+end
 ```
 
 ## 查看文件详情页面
