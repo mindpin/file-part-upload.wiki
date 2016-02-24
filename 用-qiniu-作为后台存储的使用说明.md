@@ -5,7 +5,7 @@
 ```ruby
 gem 'file-part-upload',
   :github => "mindpin/file-part-upload",
-  :tag    => "2.2.0"
+  :tag    => "2.2.2"
 ```
 
 ## 基础配置
@@ -157,7 +157,11 @@ file_entity.url(:large)
 在 `config/initializers/file_part_upload.rb` 引入:
 ```ruby
 FilePartUpload.config do
+  # 是否开启转码
   qiniu_audio_and_video_transcode :enable
+
+  # 设置转码队列名称（一般生产环境才需要设置）
+  qiniu_pfop_pipeline "hahaha"
 end
 ```
 
@@ -183,6 +187,11 @@ end
 
 if file_entity.is_pdf?
   file_entity.transcode_urls("jpg")
+end
+
+file_entity.transcoding_records.each do |transcoding_record|
+transcoding_record.name
+transcoding_record.url
 end
 ```
 
