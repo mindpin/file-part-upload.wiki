@@ -5,7 +5,7 @@
 ```ruby
 gem 'file-part-upload',
   :github => "mindpin/file-part-upload",
-  :tag    => "2.3.0"
+  :tag    => "2.3.1"
 ```
 
 ## 基础配置
@@ -44,10 +44,7 @@ end
 ```ruby
 Rails.application.routes.draw do
 
-  # 在配置中增加如下这一行
-  # 请不要用 rails 自带的 mount
-  # 而是用 FilePartUpload::Routing.mount 方法
-  FilePartUpload::Routing.mount "/file_part_upload", :as => 'file_part_upload'
+  mount FilePartUpload::Engine => '/file_part_upload', :as => 'file_part_upload'
 end
 ```
 
@@ -165,7 +162,7 @@ FilePartUpload.config do
 end
 ```
 
-通过以下方式获取相关信息 
+通过以下方式获取相关信息
 ```ruby
 file_entity = FilePartUpload::FileEntity.last
 # 转码后的文件 url
@@ -196,4 +193,4 @@ end
 ```
 
 ## 查看文件详情页面
-访问 `http://<host>/<file_part_upload_engine_prefix>/file_entities/:id` 
+访问 `http://<host>/<file_part_upload_engine_prefix>/file_entities/:id`
