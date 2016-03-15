@@ -5,7 +5,7 @@
 ```ruby
 gem 'file-part-upload',
   :github => "mindpin/file-part-upload",
-  :tag    => "2.2.2"
+  :tag    => "2.3.0"
 ```
 
 ## 基础配置
@@ -31,7 +31,7 @@ FilePartUpload.config do
   qiniu_app_secret_key "xxx"
 
   # 配置 qiniu callback host
-  # 文件数据会通过浏览器分片直接上传到七牛云，当所有数据上传完毕后，七牛云会向 App-Server 发送 POST 请求
+  # 文件上传完毕后，如果需要转码，提交转码请求给七牛后，当转码完毕后，七牛会发送请求给 App-Server
   # 所以这里需要配置 App-Server Host,并且可以被公网访问
   qiniu_callback_host  "http://yy.yy.yy"
 
