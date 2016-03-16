@@ -5,7 +5,7 @@
 ```ruby
 gem 'file-part-upload',
   :github => "mindpin/file-part-upload",
-  :tag    => "2.3.1"
+  :tag    => "2.3.2"
 ```
 
 ## 基础配置
