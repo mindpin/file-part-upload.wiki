@@ -5,7 +5,7 @@
 ```ruby
 gem 'file-part-upload',
   :github => "mindpin/file-part-upload",
-  :tag    => "2.3.2"
+  :tag    => "2.4.0"
 ```
 
 ## 基础配置
@@ -75,7 +75,7 @@ jQuery(document).on 'ready page:load', ->
       console.log info
 
     # 上传出错时调用此方法
-    error: ->
+    @error: (up,error,errorTip)->
       console.log "qiniu error"
 
     @alldone: ->
@@ -90,6 +90,8 @@ jQuery(document).on 'ready page:load', ->
       browse_button: $browse_button
       dragdrop_area: $dragdrop_area
       file_progress: QiniuFileProgress
+      max_file_size: "10mb" # 允许上传的文件大小，如果不传递该参数，默认是 "10mb"
+      mime_types : [{ title : "Image files", extensions : "jpg,gif,png" }] # 限制允许上传的文件类型
 ```
 
 haml 文件增加如下内容:
