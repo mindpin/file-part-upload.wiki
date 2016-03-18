@@ -55,7 +55,7 @@ end
 ```
 
 编写 `app/assets/javascripts/custom_uploader.coffee` 文件，内容如下:
-```ruby
+```coffee
 jQuery(document).on 'ready page:load', ->
   # 请根据实际需求重写这个类
   class QiniuFileProgress
@@ -80,18 +80,21 @@ jQuery(document).on 'ready page:load', ->
     # 上传队列里所有文件都上传成功/失败（队列已空）时调用此方法
     @alldone: ->
       console.log "qiniu alldone"
+```
 
+然后，任何时候当你需要声明一个上传按钮时：
 
-  if jQuery('.btn-upload').length
-    $browse_button = jQuery('.btn-upload')
-    $dragdrop_area = jQuery(document.body)
+```coffee
+if jQuery('.btn-upload').length
+  $browse_button = jQuery('.btn-upload')
+  $dragdrop_area = jQuery(document.body)
 
-    new FilePartUploader
-      browse_button: $browse_button
-      dragdrop_area: $dragdrop_area
-      file_progress: QiniuFileProgress
-      max_file_size: "10mb" # 允许上传的文件大小，如果不传递该参数，默认是 "10mb"
-      mime_types : [{ title : "Image files", extensions : "jpg,gif,png" }] # 限制允许上传的文件类型
+  new FilePartUploader
+    browse_button: $browse_button
+    dragdrop_area: $dragdrop_area
+    file_progress: QiniuFileProgress
+    max_file_size: "10mb" # 允许上传的文件大小，如果不传递该参数，默认是 "10mb"
+    mime_types : [{ title : "Image files", extensions : "jpg,gif,png" }] # 限制允许上传的文件类型
 ```
 
 haml 文件增加如下内容:
