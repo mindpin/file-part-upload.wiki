@@ -50,8 +50,8 @@ end
 
 在 `app/assets/javascripts/application.js` 引入:
 ```ruby
-//= require file_part_upload/uploader
-//= require custom_uploader
+//= require file_part_upload/uploader # 这个是 engine 自带的
+//= require custom_uploader # 这个是你自己写的，写法看下面
 ```
 
 编写 `app/assets/javascripts/custom_uploader.coffee` 文件，内容如下:
