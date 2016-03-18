@@ -62,22 +62,22 @@ jQuery(document).on 'ready page:load', ->
     constructor: (uploading_file, @uploader)->
       @file = uploading_file
       console.log @file
-      window.afile = @file
 
     # 上传进度进度更新时调用此方法
     update: ->
       console.log "qiniu update"
       console.log "#{@file.percent}%"
 
-    # 上传成功时调用此方法
+    # 每个文件上传成功时调用此方法（因为可能同时上传多个文件）
     success: (info)->
       console.log "qiniu success"
       console.log info
 
     # 上传出错时调用此方法
-    @error: (up,error,errorTip)->
+    @error: (up, error, error_tip)->
       console.log "qiniu error"
 
+    # 上传队列里所有文件都上传成功/失败（队列已空）时调用此方法
     @alldone: ->
       console.log "qiniu alldone"
 
